@@ -1,5 +1,8 @@
 # AMASS → Unitree G1, 29 DOF
 
+For the detailed explanation of shape fitting, sequence IK, coordinate frames,
+URDF meshes, and Open3D playback, see the [retargeting guide](docs/retargeting-guide.md).
+
 A working kinematic implementation of the two-stage procedure described in
 [BFM, section III-B](https://arxiv.org/html/2509.13780#S3.SS2), which cites
 [H2O](https://github.com/LeCAR-Lab/human2humanoid).
@@ -9,6 +12,21 @@ body joints. The paper does not specify the complete retargeting loss or weights
 the defaults here are engineering choices, not a claim of exact reproduction.
 
 ## Setup
+
+### Download the dataset and human models
+
+Both sites require an account and acceptance of their license terms.
+
+| Download | Select | Archive expected at the project root |
+|---|---|---|
+| [AMASS motion dataset](https://amass.is.tue.mpg.de/download.php) | **ACCAD → SMPL+H → G** (gendered) | `ACCAD.tar.bz2` |
+| [SMPL+H human body models](https://mano.is.tue.mpg.de/download.php) | **SMPLH model version ready to load by the smplx python package**, with **16 beta shape components** | `smplx.zip` |
+
+The body-model archive should contain `smplx/smplh/SMPLH_FEMALE.pkl` and
+`smplx/smplh/SMPLH_MALE.pkl`. Place both downloaded archives in the project root
+before running `scripts/prepare_assets.py` below.
+
+### Install and prepare assets
 
 Use [uv](https://docs.astral.sh/uv/getting-started/installation/) to manage Python,
 dependencies, and the project-local `.venv`. Python 3.10 is pinned in
