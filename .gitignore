@@ -1,0 +1,16 @@
+.venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+data/
+outputs/
+assets/
+*.tar.bz2
+*.zip
+.env
+.env.*
+!.env.example
+.ruff_cache/
+*.egg-info/
+build/
+dist/

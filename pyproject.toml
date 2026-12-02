@@ -1,0 +1,33 @@
+[project]
+name = "amass-motion-retargeting"
+version = "0.1.0"
+description = "Two-stage AMASS SMPL+H motion retargeting to the Unitree G1 29-DOF humanoid"
+readme = "README.md"
+requires-python = ">=3.10,<3.13"
+dependencies = [
+    "numpy>=1.26,<3",
+    "scipy>=1.11",
+    "torch>=2.2",
+    "matplotlib>=3.8",
+    "open3d>=0.19,<0.20",
+    # Explicit because Open3D's wheel and index metadata differ on this dependency.
+    "ipywidgets>=8.0.4",
+    "yourdfpy>=0.0.58",
+]
+
+[dependency-groups]
+dev = [
+    "pytest>=8",
+    "smplx==0.1.28",
+    "pin>=3.0",
+]
+
+[tool.uv.sources]
+torch = [
+    { index = "pytorch-cpu", marker = "sys_platform == 'linux' and platform_machine == 'x86_64'" },
+]
+
+[[tool.uv.index]]
+name = "pytorch-cpu"
+url = "https://download.pytorch.org/whl/cpu"
+explicit = true
