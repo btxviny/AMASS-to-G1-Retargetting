@@ -4,7 +4,6 @@ __pycache__/
 .pytest_cache/
 data/
 outputs/
-assets/
 *.tar.bz2
 *.zip
 .env

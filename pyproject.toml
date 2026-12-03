@@ -13,6 +13,7 @@ dependencies = [
     # Explicit because Open3D's wheel and index metadata differ on this dependency.
     "ipywidgets>=8.0.4",
     "yourdfpy>=0.0.58",
+    "tqdm>=4.70.1",
 ]
 
 [dependency-groups]

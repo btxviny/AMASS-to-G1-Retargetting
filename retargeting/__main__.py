@@ -1,6 +1,7 @@
 import argparse
 import json
 from pathlib import Path
+from tqdm import tqdm 
 
 import numpy as np
 import torch
@@ -67,7 +68,7 @@ def main():
         parser.error('No *_poses.npz motions found')
     cache = {}
     failures = []
-    for path in files:
+    for path in tqdm(files):
         destination = args.output / path.relative_to(args.input) if directory else args.output
         if destination.suffix != '.npz':
             parser.error('--output for one motion must end with .npz')
